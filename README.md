@@ -34,3 +34,7 @@ node --test test/i18n.test.js
 ## Docker
 
 A multi-stage `Dockerfile` builds the site for `linux/amd64` and `linux/arm64`.
+
+## License
+
+[MIT](LICENSE). Free and open source.

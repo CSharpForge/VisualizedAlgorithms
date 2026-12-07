@@ -53,6 +53,9 @@ VSI18n.add("ar", {
   "Built for CS students, interview prep, and curious minds":
     "صُمّم لطلاب علوم الحاسوب والتحضير للمقابلات وكل فضولي",
   "Built for CS students & curious minds": "صُمّم لطلاب علوم الحاسوب وكل فضولي",
+  "Free and open source.": "مجاني ومفتوح المصدر.",
+  "MIT License": "رخصة MIT",
+  "Source code on GitHub": "الشيفرة المصدرية على GitHub",
 
   // Algorithm cards (every topic page uses the same card)
   Visualize: "تصوّر",
