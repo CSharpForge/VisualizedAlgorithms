@@ -323,6 +323,31 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.vs-github-link {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-radius: var(--vs-radius-xs);
+  color: var(--vs-text);
+  transition: border-color 0.2s;
+}
+.vs-github-link:hover {
+  border-color: var(--vs-blue);
+}
+.vs-github-link:focus-visible {
+  outline: 2px solid var(--vs-blue);
+  outline-offset: 2px;
+}
+.vs-github-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
 /* Show the icon of the theme you would switch to. */
 .vs-theme-toggle .vs-icon-sun {
   display: none;
