@@ -9,12 +9,13 @@ dotnet run                                  # Run the site locally (ASP.NET Core
 dotnet build                                # Build
 node --test test/algorithm-core.test.js    # Run the JS test suite (pass the file path; `node --test test/` fails)
 node --test --test-name-pattern="<name>" test/algorithm-core.test.js   # Run a single test
+node --test test/i18n.test.js              # Translator + Arabic dictionary tests (every engine message must have Arabic)
 npx prettier . --write                      # Format (run after code changes, before graphify update)
 graphify update .                           # Refresh the knowledge graph after code changes (AST-only, no API cost)
 ./deploy.sh                                 # Build linux/amd64,arm64 Docker image, push to Docker Hub, update the container on the home server, verify
 ```
 
-There is no package.json; tests use Node's built-in `node:test` runner against the CommonJS export of `algorithm-core.js`.
+There is no package.json; tests use Node's built-in `node:test` runner against the CommonJS exports of `algorithm-core.js` and `i18n.js`.
 
 ## Architecture
 
@@ -25,6 +26,17 @@ ASP.NET Core MVC app (`VisualizedAlgorithms`, net10.0) that visualizes algorithm
 - **Page scripts** (`wwwroot/js/`): each topic view loads one renderer via its `Scripts` section — `site.js` (Sorting), `graphs.js`, `dynamic-programming.js`, `greedy.js`, `search-trees.js` (Trees), and `textbook-sections.js` (shared by Heaps, Strings, DivideConquer, Geometry, SearchingHashing). `_Layout.cshtml` loads `algorithm-core.js` and `site-shell.js` globally.
 - **Tests**: `test/algorithm-core.test.js` exercises `AlgorithmCore` directly (sorting correctness, tree invariants like AVL balance, etc.). New algorithm behavior added to `algorithm-core.js` should get coverage here.
 - **Deployment**: multi-stage `Dockerfile` (SDK build on `$BUILDPLATFORM`, aspnet 10.0 runtime, port 8080/8081) built for `linux/amd64,linux/arm64`, pushed as `aalatyyat/visualizedsorting:latest`, and rolled out by `deploy.sh` to the `visualizedsorting` service of the compose project in `/opt/nginx-proxy` on 192.168.0.200 (behind Nginx Proxy Manager; Watchtower also polls every 30 min). There is no k3s cluster any more.
+
+## Languages (English + Arabic)
+
+English is the source text: it stays in the Razor views and in the page scripts. Arabic is added by translating the DOM as it renders, so renderers and the algorithm engine know nothing about languages.
+
+- **Server** (`Localization/SiteLanguage.cs`): picks `en`/`ar` from the `vs-lang` cookie, else the visitor's most preferred supported `Accept-Language`, else English. `_Layout.cshtml` writes `<html lang dir data-vs-page>` (no flash of the wrong direction) and, for Arabic only, includes `locales/ar.common.js` plus `locales/ar.<page>.js` (`ViewData["Locale"]` in each view). `[VaryOnLanguage]` on `HomeController` sets `Vary: Cookie, Accept-Language`.
+- **Client** (`wwwroot/js/i18n.js`, loaded in `<head>`, external so the CSP is unchanged): a `MutationObserver` translates text nodes and `aria-label`/`title`/`placeholder`/`alt` as they appear, remembers the English original of each (so switching back is exact), skips `pre`, `code`, `.vs-pseudocode` and `translate="no"`. The picker (`[data-lang-select]`, one in the top bar for desktop, one in the mobile menu) writes the `vs-lang` cookie and switches in place, keeping visualizer state. `VSI18n.missing()` lists English text rendered in Arabic with no entry.
+- **Dictionaries** (`wwwroot/js/locales/ar.*.js`): keys are the exact English strings; a key containing `{0}`, `{1}`... is a pattern whose captures are translated too (`"Visit {0}; queue: {1}"`). Most specific pattern wins. Latin runs inside a translation are wrapped in LTR isolates automatically, so `O(n log n)` and `(Bubble Sort)` do not flip. Algorithm names are `Arabic (English)`. Pseudocode, formulas, complexity notation and sample data stay English on purpose.
+- **Adding or changing English text**: add the Arabic to the page's dictionary in the same change. `test/i18n.test.js` runs every sorting/DP/greedy/topic algorithm and fails if any engine message, item label or tag has no Arabic, and checks every translation keeps its `{n}` placeholders. Text that only exists in a page script (not the engine) is not covered by tests: open the page in Arabic, click through it and call `VSI18n.missing()`.
+- **Adding a language**: add its code to `SUPPORTED`/`RTL` in `i18n.js`, `Supported`/`IsRtl` in `SiteLanguage.cs`, an `<option>` in `_Nav.cshtml` (both pickers) and `locales/<code>.*.js`.
+- **RTL CSS** is the block at the end of `site.css`: visualization stages (`.vs-*-stage`, `.vs-bars-container`) and pseudocode stay left-to-right in every language; arrows mirror; mixed-script lines use `unicode-bidi: plaintext`.
 
 ## graphify
 

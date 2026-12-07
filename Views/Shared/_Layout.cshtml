@@ -1,5 +1,11 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@using VisualizedAlgorithms.Localization
+@{
+    var lang = SiteLanguage.Resolve(Context.Request);
+    // Name of the page dictionary (wwwroot/js/locales/<lang>.<locale>.js); views set it.
+    var locale = ViewData["Locale"] as string;
+}
+<!DOCTYPE html>
+<html lang="@lang" dir="@(SiteLanguage.IsRtl(lang) ? "rtl" : "ltr")" data-vs-page="@locale">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +22,15 @@
             if (t === "dark") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#08080f");
         })();
     </script>
+    <script src="~/js/i18n.js" asp-append-version="true"></script>
+    @if (lang == "ar")
+    {
+        <script src="~/js/locales/ar.common.js" asp-append-version="true"></script>
+        @if (!string.IsNullOrEmpty(locale))
+        {
+            <script src="~/js/locales/ar.@(locale).js" asp-append-version="true"></script>
+        }
+    }
     <title>@ViewData["Title"]</title>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

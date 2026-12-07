@@ -60,7 +60,8 @@ input {
   --vs-node: #e8ecfa;
   --vs-code-text: #2d335c;
 
-  --vs-font: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Inter has no Arabic glyphs: the browser falls through to the first installed Arabic-capable font. */
+  --vs-font: "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --vs-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
 
   --vs-radius: 12px;
@@ -260,6 +261,38 @@ body {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+/* Language picker: same box as the theme toggle, so the nav tools line up. */
+.vs-lang-select {
+  height: 42px;
+  min-width: 0;
+  padding: 0 0.5rem;
+  background: var(--vs-surface);
+  border: 1px solid var(--vs-border);
+  border-radius: var(--vs-radius-xs);
+  color: var(--vs-text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+/* Mobile first: the picker in the top bar is hidden, the one inside the menu shows. */
+.vs-lang-select-bar {
+  display: none;
+}
+.vs-lang-select-menu {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 0.75rem;
+}
+.vs-lang-select:hover {
+  border-color: var(--vs-blue);
+}
+.vs-lang-select:focus-visible {
+  outline: 2px solid var(--vs-blue);
+  outline-offset: 2px;
 }
 .vs-theme-toggle {
   width: 42px;
@@ -1044,7 +1077,7 @@ body {
 }
 .vs-tree-log {
   margin: 0;
-  padding-left: 1.1rem;
+  padding-inline-start: 1.1rem;
   color: var(--vs-text-2);
   font-size: 0.8rem;
   line-height: 1.7;
@@ -1592,9 +1625,9 @@ body {
 .vs-pseudocode .vs-line-active {
   display: block;
   background: rgba(91, 138, 247, 0.14);
-  border-left: 2px solid var(--vs-blue);
-  padding-left: 0.5rem;
-  margin-left: -0.5rem;
+  border-inline-start: 2px solid var(--vs-blue);
+  padding-inline-start: 0.5rem;
+  margin-inline-start: -0.5rem;
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────────────────────────── */
@@ -1683,6 +1716,12 @@ body {
     height: 64px;
   }
   .vs-nav-toggle {
+    display: none;
+  }
+  .vs-lang-select-bar {
+    display: inline-block;
+  }
+  .vs-lang-select-menu {
     display: none;
   }
   .vs-nav-links {
@@ -1790,4 +1829,49 @@ body {
   .vs-complexity-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* ─── RIGHT-TO-LEFT (Arabic) ───────────────────────────────────────────────────
+   Text and layout flip with <html dir="rtl">. Anything that is a picture of data or code keeps
+   its left-to-right order in every language: array positions, tree layout, table axes, pseudocode. */
+.vs-bars-container,
+.vs-dp-stage,
+.vs-graph-stage,
+.vs-greedy-stage,
+.vs-topic-stage,
+.vs-tree-stage {
+  direction: ltr;
+}
+.vs-pseudocode {
+  direction: ltr;
+  text-align: left;
+}
+/* Lines that mix Arabic with ids, numbers or Big-O: each line picks its own direction. */
+:root[dir="rtl"] .vs-complexity-val,
+:root[dir="rtl"] .vs-complexity-table td,
+:root[dir="rtl"] .vs-tree-log li,
+:root[dir="rtl"] .vs-info-text,
+:root[dir="rtl"] .vs-stat-box-num,
+:root[dir="rtl"] .vs-viz-title,
+:root[dir="rtl"] .vs-category-badge,
+:root[dir="rtl"] .vs-algo-name,
+:root[dir="rtl"] .vs-topic-caption {
+  unicode-bidi: plaintext;
+}
+/* Arrows that point "forward" or "back" mirror with the reading direction. */
+:root[dir="rtl"] .vs-back-btn svg,
+:root[dir="rtl"] .vs-card-footer svg {
+  transform: scaleX(-1);
+}
+:root[dir="rtl"] .vs-card-footer {
+  transform: translateX(6px);
+}
+:root[dir="rtl"] .vs-algo-card:hover .vs-card-footer {
+  transform: translateX(0);
+}
+/* Arabic joins its letters: letter-spacing would break them apart. */
+:root[dir="rtl"] .vs-eyebrow,
+:root[dir="rtl"] .vs-nav-logo,
+:root[dir="rtl"] .vs-hero-title {
+  letter-spacing: 0;
 }

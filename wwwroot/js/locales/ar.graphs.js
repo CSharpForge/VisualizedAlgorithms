@@ -1,0 +1,133 @@
+/* Arabic: graph algorithms page. Pseudocode and complexity notation stay in English on purpose. */
+VSI18n.add("ar", {
+  "GRAPH ALGORITHMS": "خوارزميات المخططات",
+  "Pick a Graph Algorithm": "اختر خوارزمية مخطط",
+  "See frontiers, visited sets, relaxations, components, shortest paths, spanning trees, and rejected edges as they change one step at a time.":
+    "شاهد الحافات والمجموعات المزارة وتحديثات المسافات والمكوّنات وأقصر المسارات والأشجار الممتدة والأضلاع المرفوضة وهي تتغير خطوة بخطوة.",
+  "All Graphs": "كل المخططات",
+  "Graph algorithm visualization": "تصوّر خوارزمية المخطط",
+
+  // Legend and controls
+  Unvisited: "غير مزارة",
+  Frontier: "الحافة",
+  Visited: "مزارة",
+  "Visited / Chosen": "مزارة / مختارة",
+  "Current / Rejected": "الحالية / المرفوضة",
+  Source: "المصدر",
+  Target: "الهدف",
+  "Graph Size": "حجم المخطط",
+  Graph: "المخطط",
+  "Use Case": "حالة الاستخدام",
+
+  // Algorithm names
+  "Breadth-first Search": "البحث بالعرض أولًا (Breadth-first Search)",
+  "Depth-first Search": "البحث بالعمق أولًا (Depth-first Search)",
+  "Topological Sort": "الفرز الطوبولوجي (Topological Sort)",
+  "Dijkstra Shortest Path": "أقصر مسار بخوارزمية ديكسترا (Dijkstra)",
+  "Bellman-Ford": "بيلمان-فورد (Bellman-Ford)",
+  "Floyd-Warshall": "فلويد-وارشال (Floyd-Warshall)",
+  "Prim MST": "الشجرة الممتدة الدنيا بخوارزمية بريم (Prim MST)",
+  "Kruskal MST": "الشجرة الممتدة الدنيا بخوارزمية كروسكال (Kruskal MST)",
+  "Union-Find / Disjoint Set": "الاتحاد والبحث / المجموعات المنفصلة (Union-Find)",
+  "Strongly Connected Components": "المكوّنات المترابطة بقوة (Strongly Connected Components)",
+  "A* Pathfinding": "إيجاد المسار بخوارزمية A*",
+
+  // Categories and columns
+  Traversal: "اجتياز",
+  Ordering: "ترتيب",
+  "Shortest path": "أقصر مسار",
+  "All-pairs path": "مسارات كل الأزواج",
+  "Spanning tree": "شجرة ممتدة",
+  Connectivity: "الترابط",
+  Components: "المكوّنات",
+  "Heuristic path": "مسار إرشادي",
+  Unweighted: "غير موزون",
+  Reachability: "الوصولية",
+  "Any graph": "أي مخطط",
+  Structure: "البنية",
+  DAG: "مخطط موجّه غير دوري (DAG)",
+  Prerequisites: "المتطلبات المسبقة",
+  "Nonnegative weights": "أوزان غير سالبة",
+  Routing: "التوجيه",
+  "Negative weights": "أوزان سالبة",
+  "Robust routing": "توجيه متين",
+  "Weighted directed": "موجّه موزون",
+  "All pairs": "كل الأزواج",
+  "Weighted undirected": "غير موجّه موزون",
+  Networks: "الشبكات",
+  "Set forest": "غابة المجموعات",
+  Directed: "موجّه",
+  "Mutual reachability": "وصولية متبادلة",
+  "Depends on heuristic": "يعتمد على الدالة الإرشادية",
+  "Weighted spatial": "مكاني موزون",
+  Pathfinding: "إيجاد المسار",
+  "Almost O(1)": "شبه O(1)",
+
+  // Descriptions
+  "Explores a graph in layers using a queue. It is the standard way to find shortest paths in unweighted graphs.":
+    "تستكشف المخطط على شكل طبقات باستخدام طابور. وهي الطريقة القياسية لإيجاد أقصر المسارات في المخططات غير الموزونة.",
+  "Explores as far as possible before backtracking. DFS powers cycle checks, topological sort, and component algorithms.":
+    "تستكشف أبعد ما يمكن قبل أن ترجع للخلف. تدعم DFS فحص الدورات والفرز الطوبولوجي وخوارزميات المكوّنات.",
+  "Orders directed acyclic graph vertices so every dependency appears before the work that depends on it.":
+    "ترتّب رؤوس المخطط الموجّه غير الدوري بحيث يظهر كل اعتماد قبل العمل الذي يعتمد عليه.",
+  "Repeatedly settles the nearest unsettled vertex and relaxes outgoing edges. It requires nonnegative edge weights.":
+    "تثبّت مرارًا أقرب رأس غير مثبّت وتحدّث الأضلاع الخارجة منه. وتتطلب أوزان أضلاع غير سالبة.",
+  "Relaxes every edge repeatedly, which allows negative edges and exposes negative cycles.":
+    "تحدّث كل ضلع مرارًا، مما يسمح بالأضلاع السالبة ويكشف الدورات السالبة.",
+  "Builds all-pairs shortest paths by allowing each vertex to become an intermediate waypoint.":
+    "تبني أقصر المسارات بين كل زوجين من الرؤوس بجعل كل رأس نقطة عبور وسيطة محتملة.",
+  "Grows one tree by repeatedly choosing the cheapest edge that connects the current tree to a new vertex.":
+    "تنمّي شجرة واحدة باختيار أرخص ضلع يصل الشجرة الحالية برأس جديد في كل مرة.",
+  "Sorts edges by weight and accepts each edge that connects two different components.":
+    "ترتّب الأضلاع حسب الوزن وتقبل كل ضلع يصل بين مكوّنين مختلفين.",
+  "Maintains dynamic components with find and union operations. Kruskal uses it to decide whether an edge creates a cycle.":
+    "تحافظ على مكوّنات ديناميكية بعمليتي البحث والاتحاد. تستخدمها خوارزمية كروسكال لتقرير ما إذا كان الضلع سيُنشئ دورة.",
+  "Groups directed vertices that can all reach each other. This visualization follows Kosaraju-style finish and collection passes.":
+    "تجمّع الرؤوس الموجّهة التي يصل بعضها إلى بعض. يتبع هذا التصوّر جولتي الإنهاء والتجميع على طريقة كوساراجو.",
+  "Chooses vertices by distance so far plus an admissible heuristic estimate. This demo uses h=0, so it remains exact and behaves like Dijkstra on the sample.":
+    "تختار الرؤوس بحسب المسافة المقطوعة حتى الآن مضافًا إليها تقدير إرشادي مقبول. يستخدم هذا العرض h=0، فيبقى دقيقًا ويتصرف مثل خوارزمية ديكسترا على العينة.",
+
+  // Step messages
+  "Start BFS at {0}": "بدء BFS من {0}",
+  "Visit {0}; queue: {1}": "زيارة {0}؛ الطابور: {1}",
+  "Discover {0} from {1}": "اكتشاف {0} من {1}",
+  "Shortest unweighted path: {0}": "أقصر مسار غير موزون: {0}",
+  "{0} is unreachable": "لا يمكن الوصول إلى {0}",
+  "Start DFS at {0}": "بدء DFS من {0}",
+  "Enter {0}": "دخول {0}",
+  "Tree edge {0} -> {1}": "ضلع الشجرة {0} -> {1}",
+  "Finish {0}": "إنهاء {0}",
+  "Initial indegree-0 queue: {0}": "الطابور الأولي (رؤوس درجتها الداخلة 0): {0}",
+  "Output {0}": "إخراج {0}",
+  "Remove edge {0} -> {1}; indegree({2}) = {3}": "إزالة الضلع {0} -> {1}؛ الدرجة الداخلة ({2}) = {3}",
+  "Topological order: {0}": "الترتيب الطوبولوجي: {0}",
+  "Cycle detected; no topological order": "اكتُشفت دورة؛ لا يوجد ترتيب طوبولوجي",
+  "Set dist({0}) = 0": "ضبط dist({0}) = 0",
+  "Settle {0} with distance {1}": "تثبيت {0} بمسافة {1}",
+  "Relax {0} -> {1}; dist = {2}": "تحديث {0} -> {1}؛ المسافة = {2}",
+  "Shortest path cost {0}: {1}": "تكلفة أقصر مسار {0}: {1}",
+  "Pass {0}: relax {1} -> {2}; dist = {3}": "الجولة {0}: تحديث {1} -> {2}؛ المسافة = {3}",
+  "Negative cycle reachable from source": "توجد دورة سالبة يمكن الوصول إليها من المصدر",
+  "Bellman-Ford result for {0}: {1}": "نتيجة بيلمان-فورد لـ{0}: {1}",
+  "Initialize all-pairs distance matrix": "تهيئة مصفوفة المسافات بين كل الأزواج",
+  "Use {0}: improve {1} -> {2} to {3}": "استخدام {0}: تحسين {1} -> {2} إلى {3}",
+  "All-pairs shortest paths are complete": "اكتملت أقصر المسارات بين كل الأزواج",
+  "Start Prim at {0}": "بدء Prim من {0}",
+  "Choose edge {0}-{1} weight {2}": "اختيار الضلع {0}-{1} بوزن {2}",
+  "Minimum spanning tree complete": "اكتملت الشجرة الممتدة الدنيا",
+  "Sort edges by weight": "ترتيب الأضلاع حسب الوزن",
+  "Accept {0}-{1}": "قبول {0}-{1}",
+  "Reject {0}-{1}; it forms a cycle": "رفض {0}-{1}؛ لأنه يكوّن دورة",
+  "Kruskal MST complete": "اكتملت شجرة كروسكال الممتدة الدنيا",
+  "Make every vertex its own set": "جعل كل رأس مجموعة قائمة بذاتها",
+  "union({0}, {1}) merges two sets": "union({0}, {1}) يدمج مجموعتين",
+  "find({0}) equals find({1}); skip": "find({0}) يساوي find({1})؛ تخطٍّ",
+  "First DFS pass: collect finish order": "جولة DFS الأولى: جمع ترتيب الإنهاء",
+  "Visit {0} in first pass": "زيارة {0} في الجولة الأولى",
+  "Push {0} by finish time": "دفع {0} بحسب وقت الإنهاء",
+  "Component {0}: {1}": "المكوّن {0}: {1}",
+  "Start A* at {0}; target {1}": "بدء A* من {0}؛ الهدف {1}",
+  "Expand {0}; f = {1}": "توسيع {0}؛ f = {1}",
+  "Improve {0}; g = {1}, f = {2}": "تحسين {0}؛ g = {1}، f = {2}",
+  "A* path: {0}": "مسار A*: {0}",
+});

@@ -4,6 +4,7 @@
         ? " vs-nav-link-active"
         : string.Empty;
     var isHome = string.Equals(currentAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var lang = VisualizedAlgorithms.Localization.SiteLanguage.Resolve(Context.Request);
 }
 
 <nav class="vs-nav" id="vs-nav" data-vs-nav>
@@ -26,8 +27,17 @@
             {
                 <a asp-controller="Home" asp-action="Sorting" class="vs-nav-cta">Start Visualizing</a>
             }
+            @* Phones: the picker lives in the menu so the logo keeps its room. *@
+            <select class="vs-lang-select vs-lang-select-menu" data-lang-select aria-label="Language" translate="no">
+                <option value="en" selected="@(lang == "en")">English</option>
+                <option value="ar" selected="@(lang == "ar")">العربية</option>
+            </select>
         </div>
         <div class="vs-nav-tools">
+            <select class="vs-lang-select vs-lang-select-bar" data-lang-select aria-label="Language" translate="no">
+                <option value="en" selected="@(lang == "en")">English</option>
+                <option value="ar" selected="@(lang == "ar")">العربية</option>
+            </select>
             <button class="vs-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
                 <svg class="vs-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
                 <svg class="vs-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>

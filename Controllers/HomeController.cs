@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using VisualizedAlgorithms.Localization;
 using VisualizedAlgorithms.Models;
 
 namespace VisualizedAlgorithms.Controllers;
 
+[VaryOnLanguage]
 public class HomeController : Controller
 {
     [Route("/")]
