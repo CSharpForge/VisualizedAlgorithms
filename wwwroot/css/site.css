@@ -1869,9 +1869,7 @@ body {
 :root[dir="rtl"] .vs-algo-card:hover .vs-card-footer {
   transform: translateX(0);
 }
-/* Arabic joins its letters: letter-spacing would break them apart. */
-:root[dir="rtl"] .vs-eyebrow,
-:root[dir="rtl"] .vs-nav-logo,
-:root[dir="rtl"] .vs-hero-title {
+/* Arabic joins its letters: any letter-spacing (the labels use a lot of it) pulls them apart. */
+:root[dir="rtl"] * {
   letter-spacing: 0;
 }
