@@ -19,6 +19,29 @@ VSI18n.add("ar", {
   "Switch to light theme": "التبديل إلى السمة الفاتحة",
   Language: "اللغة",
 
+  // Browser tab titles (exact, one per page)
+  "VisualizedAlgorithms – Interactive Algorithm Visualizations": "VisualizedAlgorithms – تصوّرات تفاعلية للخوارزميات",
+  "Sorting Algorithm Visualizer: Bubble, Merge, Quick, Heap & Radix Sort – VisualizedAlgorithms":
+    "مصوّر خوارزميات الترتيب: الفقاعي والدمج والسريع والكومة والجذري – VisualizedAlgorithms",
+  "Search Tree Visualizer: BST, AVL, Red-Black & B-Tree – VisualizedAlgorithms":
+    "مصوّر أشجار البحث: BST وAVL والأحمر-الأسود وB-Tree – VisualizedAlgorithms",
+  "Graph Algorithm Visualizer: BFS, DFS, Dijkstra, Kruskal & Prim – VisualizedAlgorithms":
+    "مصوّر خوارزميات المخططات: BFS وDFS وDijkstra وKruskal وPrim – VisualizedAlgorithms",
+  "Dynamic Programming Visualizer: Knapsack, LCS & more – VisualizedAlgorithms":
+    "مصوّر البرمجة الديناميكية: حقيبة الظهر وLCS والمزيد – VisualizedAlgorithms",
+  "Greedy Algorithm Visualizer: Huffman Coding, Activity Selection & more – VisualizedAlgorithms":
+    "مصوّر الخوارزميات الجشعة: ترميز هوفمان واختيار الأنشطة والمزيد – VisualizedAlgorithms",
+  "Searching & Hashing Visualizer: Binary Search, Hash Tables, Bloom Filters – VisualizedAlgorithms":
+    "مصوّر البحث والتجزئة: البحث الثنائي وجداول التجزئة ومرشّحات Bloom – VisualizedAlgorithms",
+  "Heap Visualizer: Binary, Binomial & Fibonacci Heaps – VisualizedAlgorithms":
+    "مصوّر الكومات: الثنائية وذات الحدّين وفيبوناتشي – VisualizedAlgorithms",
+  "String Algorithm Visualizer: KMP, Rabin-Karp, Tries & Suffix Structures – VisualizedAlgorithms":
+    "مصوّر خوارزميات النصوص: KMP وRabin-Karp وأشجار Trie وبنى اللواحق – VisualizedAlgorithms",
+  "Divide and Conquer Visualizer: Karatsuba, Strassen & more – VisualizedAlgorithms":
+    "مصوّر فرّق تسد: Karatsuba وStrassen والمزيد – VisualizedAlgorithms",
+  "Computational Geometry Visualizer: Convex Hull, Sweep Line & Closest Pair – VisualizedAlgorithms":
+    "مصوّر الهندسة الحاسوبية: الغلاف المحدّب وخط المسح وأقرب زوج – VisualizedAlgorithms",
+
   // Browser tab title: "<page> - VisualizedAlgorithms"
   "{0} - VisualizedAlgorithms": "{0} - VisualizedAlgorithms",
   "Divide and Conquer": "فرّق تسد",

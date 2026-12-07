@@ -1,8 +1,15 @@
-﻿@using VisualizedAlgorithms.Localization
+@using VisualizedAlgorithms.Localization
 @{
     var lang = SiteLanguage.Resolve(Context.Request);
     // Name of the page dictionary (wwwroot/js/locales/<lang>.<locale>.js); views set it.
     var locale = ViewData["Locale"] as string;
+    // SEO: one canonical address per page (routes are case-insensitive, so use the route's own casing).
+    const string siteUrl = "https://visualizedalgorithms.org";
+    var title = ViewData["Title"] as string ?? "VisualizedAlgorithms";
+    var description = ViewData["Description"] as string;
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var canonical = siteUrl + (action is null ? "/" : Url.Action(action, "Home") ?? "/");
+    var ogImage = siteUrl + "/img/og-image.png";
 }
 <!DOCTYPE html>
 <html lang="@lang" dir="@(SiteLanguage.IsRtl(lang) ? "rtl" : "ltr")" data-vs-page="@locale">
@@ -31,7 +38,36 @@
             <script src="~/js/locales/ar.@(locale).js" asp-append-version="true"></script>
         }
     }
-    <title>@ViewData["Title"]</title>
+    <title>@title</title>
+    @if (!string.IsNullOrEmpty(description))
+    {
+        <meta name="description" content="@description" />
+        <meta property="og:description" content="@description" />
+        <meta name="twitter:description" content="@description" />
+    }
+    <link rel="canonical" href="@canonical" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VisualizedAlgorithms" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:url" content="@canonical" />
+    <meta property="og:image" content="@ogImage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VisualizedAlgorithms: bars of a sorting algorithm mid-run" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@title" />
+    <meta name="twitter:image" content="@ogImage" />
+    <!script type="application/ld+json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "WebSite",
+        ["name"] = "VisualizedAlgorithms",
+        ["url"] = siteUrl + "/",
+        ["description"] = "Interactive, step-by-step visualizations of the algorithms taught in university computer science courses.",
+        ["inLanguage"] = new[] { "en", "ar" },
+    }))</!script>
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
