@@ -12,7 +12,6 @@ node --test --test-name-pattern="<name>" test/algorithm-core.test.js   # Run a s
 node --test test/i18n.test.js              # Translator + Arabic dictionary tests (every engine message must have Arabic)
 npx prettier . --write                      # Format (run after code changes, before graphify update)
 graphify update .                           # Refresh the knowledge graph after code changes (AST-only, no API cost)
-./deploy.sh                                 # Push, wait for the CI image (GHCR), run it on the home server, verify (--rollback, --status)
 ```
 
 There is no package.json; tests use Node's built-in `node:test` runner against the CommonJS exports of `algorithm-core.js` and `i18n.js`.
@@ -25,7 +24,7 @@ ASP.NET Core MVC app (`VisualizedAlgorithms`, net10.0) that visualizes algorithm
 - **Algorithm engine**: `wwwroot/js/algorithm-core.js` is the single source of truth for algorithm logic. It is a UMD-style module (attaches `AlgorithmCore` to `window` in the browser, exports via `module.exports` for Node tests) exposing `sorting`, `dp`, `greedy`, `graphs`, `trees`, `topics`, and `util`. Algorithm runners return step/frame data that the page scripts render — keep algorithm logic here, not in page scripts, so it stays testable in Node.
 - **Page scripts** (`wwwroot/js/`): each topic view loads one renderer via its `Scripts` section — `site.js` (Sorting), `graphs.js`, `dynamic-programming.js`, `greedy.js`, `search-trees.js` (Trees), and `textbook-sections.js` (shared by Heaps, Strings, DivideConquer, Geometry, SearchingHashing). `_Layout.cshtml` loads `algorithm-core.js` and `site-shell.js` globally.
 - **Tests**: `test/algorithm-core.test.js` exercises `AlgorithmCore` directly (sorting correctness, tree invariants like AVL balance, etc.). New algorithm behavior added to `algorithm-core.js` should get coverage here.
-- **Deployment**: multi-stage `Dockerfile` (SDK build on `$BUILDPLATFORM`, aspnet 10.0 runtime, port 8080/8081). Pushing to `main` runs `.github/workflows/image.yml`, which calls the shared workflow in CSharpForge/app-deploy to build linux/amd64 and push `ghcr.io/csharpforge/visualizedalgorithms:<sha>` and `:latest`. `./deploy.sh` wraps the shared `deploy-app.sh` (`~/Desktop/Projects/app-deploy`, settings in `deploy/app.conf`): it runs the Node tests, pushes, waits for the build, and runs compose project `/opt/visualizedalgorithms` (`deploy/compose.yml`, container `visualizedsorting`, which Nginx Proxy Manager forwards to) on 192.168.0.200, then checks https://visualizedalgorithms.org/. `./deploy.sh --rollback` switches back to the previous release. Watchtower does not touch it. The old Docker Hub image `aalatyyat/visualizedsorting` is no longer used. There is no k3s cluster any more.
+- **Deployment**: multi-stage `Dockerfile` (SDK build on `$BUILDPLATFORM`, aspnet 10.0 runtime, port 8080/8081). Pushing to `main` runs `.github/workflows/image.yml`, which runs the Node tests and builds linux/amd64 `ghcr.io/csharpforge/visualizedalgorithms:<sha>` and `:latest`. Putting it live is not part of this repository.
 
 ## Languages (English + Arabic)
 
