@@ -18,6 +18,7 @@ VSI18n.add("ar", {
   "Switch to dark theme": "التبديل إلى السمة الداكنة",
   "Switch to light theme": "التبديل إلى السمة الفاتحة",
   Language: "اللغة",
+  Privacy: "الخصوصية",
 
   // Browser tab titles (exact, one per page)
   "VisualizedAlgorithms – Interactive Algorithm Visualizations": "VisualizedAlgorithms – تصوّرات تفاعلية للخوارزميات",
