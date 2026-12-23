@@ -208,3 +208,24 @@ function textbookKeys() {
   }
   return keys;
 }
+
+test("every text on the privacy page and in the footer has an Arabic translation", () => {
+  const { translator } = loadArabic("common", "privacy");
+  const views = ["Views/Home/Privacy.cshtml", "Views/Shared/_Footer.cshtml", "Views/Shared/_OpenSource.cshtml"];
+  const sources = views.map((view) => fs.readFileSync(path.join(__dirname, "..", view), "utf8"));
+  const settings = [...sources[0].matchAll(/ViewData\["(?:Title|Description)"\] = "([^"]+)"/g)].map((m) => m[1]);
+  const texts = sources
+    .flatMap((source) => [...source.matchAll(/>([^<>]+)</g)].map((m) => m[1].replace(/\s+/g, " ").trim()))
+    // "@@" is an email address in Razor; it and the site's name stay as they are.
+    .filter((text) => /[A-Za-z]{3,}/.test(text) && !text.includes("@@") && text !== "VisualizedAlgorithms");
+  assert.equal(settings.length, 2);
+  assert.ok(texts.length > 30);
+  assertAllTranslated(translator, [...settings, ...texts], "privacy");
+});
+
+test("the privacy page keeps the statements US and EU law ask for", () => {
+  const page = fs.readFileSync(path.join(__dirname, "..", "Views/Home/Privacy.cshtml"), "utf8").replace(/\s+/g, " ");
+  for (const part of ["run by Cobaltwright, based in the United States", "vs-lang", "Cloudflare Web Analytics", "legal grounds", "within one month", "data protection authority", "Global Privacy Control", "Children"]) {
+    assert.ok(page.includes(part), part);
+  }
+});
