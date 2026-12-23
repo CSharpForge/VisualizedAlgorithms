@@ -1030,9 +1030,9 @@ function renderGrid() {
   refs.grid.innerHTML = topic.algorithms
     .map(
       (algo) => `
-<div class="vs-algo-card" data-key="${algo.key}" role="button" tabindex="0" aria-label="Visualize ${algo.name}">
+<div class="vs-algo-card" data-key="${algo.key}">
     <div class="vs-algo-card-header">
-        <span class="vs-algo-name">${algo.name}</span>
+        <button type="button" class="vs-algo-name" aria-label="Visualize ${algo.name}">${algo.name}</button>
         <span class="vs-category-badge vs-badge-topic">${algo.category}</span>
     </div>
     <table class="vs-complexity-table" aria-label="Complexity of ${algo.name}">
@@ -1048,13 +1048,6 @@ function renderGrid() {
   refs.grid.addEventListener("click", (event) => {
     const card = event.target.closest(".vs-algo-card");
     if (card) openAlgorithm(card.dataset.key);
-  });
-  refs.grid.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const card = event.target.closest(".vs-algo-card");
-    if (!card) return;
-    event.preventDefault();
-    openAlgorithm(card.dataset.key);
   });
 }
 

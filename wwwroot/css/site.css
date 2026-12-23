@@ -39,7 +39,7 @@ input {
 
   --vs-text: #15183a;
   --vs-text-2: #484e73;
-  --vs-text-3: #6a7091;
+  --vs-text-3: #5f6587;
 
   --vs-bar-default: #aab3d9;
   --vs-bar-compare: #f0b429;
@@ -50,6 +50,8 @@ input {
   --vs-compare-text: #8f5f00;
   --vs-sorted-text: #12794a;
   --vs-red-text: #c22f2f;
+  --vs-blue-text: #2b55c8;
+  --vs-violet-text: #6b35d9;
 
   --vs-nav-bg: rgba(255, 255, 255, 0.88);
   --vs-menu-bg: rgba(255, 255, 255, 0.99);
@@ -90,7 +92,7 @@ input {
 
   --vs-text: #e8e8f5;
   --vs-text-2: #9898bb;
-  --vs-text-3: #555570;
+  --vs-text-3: #9090b3;
 
   --vs-bar-default: #3d3d6e;
   --vs-bar-compare: #f5c842;
@@ -100,6 +102,8 @@ input {
   --vs-compare-text: #f5c842;
   --vs-sorted-text: #42d97a;
   --vs-red-text: #f07070;
+  --vs-blue-text: #7aa2ff;
+  --vs-violet-text: #a78bfa;
 
   --vs-nav-bg: rgba(8, 8, 15, 0.88);
   --vs-menu-bg: rgba(15, 15, 30, 0.98);
@@ -831,10 +835,31 @@ body {
   margin-bottom: 1.25rem;
 }
 .vs-algo-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
   font-size: 1.075rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+}
+/* The button covers its whole card, so the card is the click and focus target. */
+.vs-algo-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--vs-radius);
+}
+.vs-algo-name:focus-visible {
+  outline: none;
+}
+.vs-algo-name:focus-visible::after {
+  outline: 2px solid var(--vs-blue);
+  outline-offset: -3px;
 }
 
 /* Category badges */
@@ -851,12 +876,12 @@ body {
 }
 .vs-badge-comparison {
   background: rgba(91, 138, 247, 0.13);
-  color: var(--vs-blue);
+  color: var(--vs-blue-text);
   border: 1px solid rgba(91, 138, 247, 0.3);
 }
 .vs-badge-noncomparison {
   background: rgba(139, 92, 246, 0.13);
-  color: var(--vs-violet);
+  color: var(--vs-violet-text);
   border: 1px solid rgba(139, 92, 246, 0.3);
 }
 .vs-badge-tree {
@@ -871,7 +896,7 @@ body {
 }
 .vs-badge-dp {
   background: rgba(139, 92, 246, 0.13);
-  color: var(--vs-violet);
+  color: var(--vs-violet-text);
   border: 1px solid rgba(139, 92, 246, 0.32);
 }
 .vs-badge-greedy {
@@ -881,7 +906,7 @@ body {
 }
 .vs-badge-topic {
   background: rgba(91, 138, 247, 0.12);
-  color: var(--vs-blue);
+  color: var(--vs-blue-text);
   border: 1px solid rgba(91, 138, 247, 0.3);
 }
 
@@ -918,7 +943,7 @@ body {
   gap: 0.35rem;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--vs-blue);
+  color: var(--vs-blue-text);
   opacity: 0;
   transform: translateX(-6px);
   transition:
