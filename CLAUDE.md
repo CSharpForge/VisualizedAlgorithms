@@ -10,8 +10,7 @@ dotnet build                                # Build
 node --test test/algorithm-core.test.js    # Run the JS test suite (pass the file path; `node --test test/` fails)
 node --test --test-name-pattern="<name>" test/algorithm-core.test.js   # Run a single test
 node --test test/i18n.test.js              # Translator + Arabic dictionary tests (every engine message must have Arabic)
-npx prettier . --write                      # Format (run after code changes, before graphify update)
-graphify update .                           # Refresh the knowledge graph after code changes (AST-only, no API cost)
+npx prettier . --write                      # Format (run after code changes)
 ```
 
 There is no package.json; tests use Node's built-in `node:test` runner against the CommonJS exports of `algorithm-core.js` and `i18n.js`.
@@ -36,16 +35,6 @@ English is the source text: it stays in the Razor views and in the page scripts.
 - **Adding or changing English text**: add the Arabic to the page's dictionary in the same change. `test/i18n.test.js` runs every sorting/DP/greedy/topic algorithm and fails if any engine message, item label or tag has no Arabic, and checks every translation keeps its `{n}` placeholders. Text that only exists in a page script (not the engine) is not covered by tests: open the page in Arabic, click through it and call `VSI18n.missing()`.
 - **Adding a language**: add its code to `SUPPORTED`/`RTL` in `i18n.js`, `Supported`/`IsRtl` in `SiteLanguage.cs`, an `<option>` in `_Nav.cshtml` (both pickers) and `locales/<code>.*.js`.
 - **RTL CSS** is the block at the end of `site.css`: visualization stages (`.vs-*-stage`, `.vs-bars-container`) and pseudocode stay left-to-right in every language; arrows mirror; mixed-script lines use `unicode-bidi: plaintext`.
-
-## graphify
-
-This project has a knowledge graph at `graphify-out/` with god nodes, community structure, and cross-file relationships.
-
-- For codebase questions, first run `graphify query "<question>"` when `graphify-out/graph.json` exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty `graphify-out/` files are expected after hooks or incremental updates and are not a reason to skip graphify. Only skip it if the task is about stale/incorrect graph output or the user says not to use it.
-- If `graphify-out/wiki/index.md` exists, use it for broad navigation instead of raw source browsing.
-- Read `graphify-out/GRAPH_REPORT.md` only for broad architecture review or when query/path/explain don't surface enough context.
-- After modifying code, run `npx prettier . --write` and then `graphify update .` to keep the graph current.
 
 ## Responsive design
 
