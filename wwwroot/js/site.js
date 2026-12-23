@@ -263,43 +263,6 @@ const btnStep = document.getElementById("btn-step");
 
 let currentAlgoKey = null;
 
-/* ─── HERO BARS ───────────────────────────────────────────────────────────────── */
-function renderHeroBars() {
-  const container = document.getElementById("hero-bars");
-  if (!container) return;
-
-  // Tells the story of Bubble Sort midway through:
-  // Left = sorted (green), middle = active comparison (yellow), right = unsorted (default)
-  const bars = [
-    { h: 10, type: "sorted", dur: 3.2, delay: 0.0, to: 0.9 },
-    { h: 16, type: "sorted", dur: 3.5, delay: 0.2, to: 0.88 },
-    { h: 23, type: "sorted", dur: 3.1, delay: 0.4, to: 0.92 },
-    { h: 32, type: "sorted", dur: 3.4, delay: 0.1, to: 0.86 },
-    { h: 41, type: "sorted", dur: 3.6, delay: 0.3, to: 0.9 },
-    { h: 50, type: "sorted", dur: 3.3, delay: 0.5, to: 0.88 },
-    { h: 58, type: "sorted", dur: 3.2, delay: 0.2, to: 0.92 },
-    { h: 76, type: "compare", dur: 1.0, delay: 0.0, to: 0.6 },
-    { h: 62, type: "compare", dur: 1.0, delay: 0.12, to: 0.6 },
-    { h: 88, type: "default", dur: 2.0, delay: 0.35, to: 0.4 },
-    { h: 44, type: "default", dur: 1.7, delay: 0.1, to: 0.5 },
-    { h: 72, type: "default", dur: 2.3, delay: 0.55, to: 0.35 },
-    { h: 55, type: "default", dur: 1.9, delay: 0.25, to: 0.45 },
-    { h: 94, type: "default", dur: 2.1, delay: 0.4, to: 0.3 },
-    { h: 34, type: "default", dur: 1.6, delay: 0.15, to: 0.55 },
-    { h: 80, type: "default", dur: 2.4, delay: 0.6, to: 0.38 },
-    { h: 48, type: "default", dur: 1.8, delay: 0.3, to: 0.48 },
-    { h: 90, type: "default", dur: 2.2, delay: 0.45, to: 0.32 },
-  ];
-
-  container.innerHTML = bars
-    .map(
-      (b) =>
-        `<div class="vs-hero-bar vs-bar-${b.type}" ` +
-        `style="height:${b.h}%;--dur:${b.dur}s;--delay:${b.delay}s;--to:${b.to}"></div>`,
-    )
-    .join("");
-}
-
 /* ─── ALGORITHM GRID ──────────────────────────────────────────────────────────── */
 function renderAlgoGrid() {
   algoGrid.innerHTML = Object.entries(ALGORITHMS)
@@ -892,5 +855,4 @@ backBtn.addEventListener("click", () =>
 );
 
 /* ─── INIT ────────────────────────────────────────────────────────────────────── */
-renderHeroBars();
 renderAlgoGrid();

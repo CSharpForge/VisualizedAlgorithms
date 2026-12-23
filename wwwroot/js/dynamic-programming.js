@@ -438,7 +438,9 @@ function renderTable(table) {
       cells.push(`<div class="vs-dp-cell ${cls}">${value}</div>`);
     });
   });
-  refs.stage.innerHTML = `<div class="vs-dp-table" style="grid-template-columns: repeat(${cols}, minmax(var(--vs-dp-cell-min), max-content));">${cells.join("")}</div><p class="vs-dp-caption">${table.caption}</p>`;
+  refs.stage.innerHTML = `<div class="vs-dp-table">${cells.join("")}</div><p class="vs-dp-caption">${table.caption}</p>`;
+  // Set from script: the content policy blocks style attributes in HTML.
+  refs.stage.firstElementChild.style.gridTemplateColumns = `repeat(${cols}, minmax(var(--vs-dp-cell-min), max-content))`;
 }
 
 function renderLog(message) {
