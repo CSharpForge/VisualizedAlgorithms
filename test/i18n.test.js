@@ -212,14 +212,12 @@ function textbookKeys() {
 test("every text on the privacy page and in the footer has an Arabic translation", () => {
   const { translator } = loadArabic("common", "privacy");
   const views = ["Views/Home/Privacy.cshtml", "Views/Shared/_Footer.cshtml", "Views/Shared/_OpenSource.cshtml"];
-  const source = views.map((view) => fs.readFileSync(path.join(__dirname, "..", view), "utf8")).join("\n");
-  const settings = [...source.matchAll(/ViewData\["(?:Title|Description)"\] = "([^"]+)"/g)].map((m) => m[1]);
-  const texts = source
-    .replace(/@\*[\s\S]*?\*@|@\{[\s\S]*?\n\}/g, "")
-    .replace(/<(\w+)[^>]*translate="no"[^>]*>[^<]*<\/\1>/g, "")
-    .split(/<[^>]*>/)
-    .map((text) => text.replace(/\s+/g, " ").trim())
-    .filter((text) => /[A-Za-z]{3,}/.test(text) && text !== "VisualizedAlgorithms");
+  const sources = views.map((view) => fs.readFileSync(path.join(__dirname, "..", view), "utf8"));
+  const settings = [...sources[0].matchAll(/ViewData\["(?:Title|Description)"\] = "([^"]+)"/g)].map((m) => m[1]);
+  const texts = sources
+    .flatMap((source) => [...source.matchAll(/>([^<>]+)</g)].map((m) => m[1].replace(/\s+/g, " ").trim()))
+    // "@@" is an email address in Razor; it and the site's name stay as they are.
+    .filter((text) => /[A-Za-z]{3,}/.test(text) && !text.includes("@@") && text !== "VisualizedAlgorithms");
   assert.equal(settings.length, 2);
   assert.ok(texts.length > 30);
   assertAllTranslated(translator, [...settings, ...texts], "privacy");
