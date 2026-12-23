@@ -208,3 +208,26 @@ function textbookKeys() {
   }
   return keys;
 }
+
+test("every text on the privacy page and in the footer has an Arabic translation", () => {
+  const { translator } = loadArabic("common", "privacy");
+  const views = ["Views/Home/Privacy.cshtml", "Views/Shared/_Footer.cshtml", "Views/Shared/_OpenSource.cshtml"];
+  const source = views.map((view) => fs.readFileSync(path.join(__dirname, "..", view), "utf8")).join("\n");
+  const settings = [...source.matchAll(/ViewData\["(?:Title|Description)"\] = "([^"]+)"/g)].map((m) => m[1]);
+  const texts = source
+    .replace(/@\*[\s\S]*?\*@|@\{[\s\S]*?\n\}/g, "")
+    .replace(/<(\w+)[^>]*translate="no"[^>]*>[^<]*<\/\1>/g, "")
+    .split(/<[^>]*>/)
+    .map((text) => text.replace(/\s+/g, " ").trim())
+    .filter((text) => /[A-Za-z]{3,}/.test(text) && text !== "VisualizedAlgorithms");
+  assert.equal(settings.length, 2);
+  assert.ok(texts.length > 30);
+  assertAllTranslated(translator, [...settings, ...texts], "privacy");
+});
+
+test("the privacy page keeps the statements US and EU law ask for", () => {
+  const page = fs.readFileSync(path.join(__dirname, "..", "Views/Home/Privacy.cshtml"), "utf8").replace(/\s+/g, " ");
+  for (const part of ["run by Cobaltwright, based in the United States", "vs-lang", "Cloudflare Web Analytics", "legal grounds", "within one month", "data protection authority", "Global Privacy Control", "Children"]) {
+    assert.ok(page.includes(part), part);
+  }
+});

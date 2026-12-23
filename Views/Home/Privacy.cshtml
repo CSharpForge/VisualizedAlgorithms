@@ -1,6 +1,113 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@* Covers this site and the interactive courses on its subdomains, whose footers link here. Every text sits in its own
+   element so i18n.js can translate it; its Arabic is in wwwroot/js/locales/ar.privacy.js. *@
+@{
+    ViewData["Title"] = "Privacy – VisualizedAlgorithms";
+    ViewData["Description"] = "What VisualizedAlgorithms and its interactive courses remember in your browser, what our servers log, and your rights.";
+    ViewData["Locale"] = "privacy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<partial name="_Nav" />
+
+<main class="vs-page-head">
+    <div class="vs-container">
+        <article class="vs-legal">
+            <span class="vs-eyebrow"><span class="vs-eyebrow-dot"></span>LEGAL</span>
+            <h1 class="vs-section-title">Privacy</h1>
+            <p class="vs-legal-date">Last updated: December 23, 2026</p>
+
+            <h2>The short version</h2>
+
+            <p>
+                No accounts, no advertising and nothing sold. Your choices and your lesson progress stay in your own browser.
+            </p>
+
+            <h2>Who we are</h2>
+
+            <p>
+                VisualizedAlgorithms is run by Cobaltwright, based in the United States. We decide how and why the data described here is used, which makes us the "controller" under EU and UK law. You can reach us at
+                <a href="mailto:support@@cobaltwright.com" translate="no">support@@cobaltwright.com</a>
+            </p>
+
+            <p>
+                This page covers visualizedalgorithms.org and our interactive courses on its subdomains: CI/CD, containers, databases, design patterns, networking and system design.
+            </p>
+
+            <h2>What your browser remembers</h2>
+
+            <ul>
+                <li>Language: when you choose a language on visualizedalgorithms.org, a cookie named vs-lang keeps it for one year. It is sent to our server with each page so that the page arrives in your language.</li>
+                <li>Light or dark theme: kept in your browser and not sent to us.</li>
+                <li>Interactive courses: your language, theme and animation choices, the last lesson you opened and the lessons you finished. They are kept in your browser and not sent to us.</li>
+            </ul>
+
+            <p>
+                We use these only to give you what you chose, never to track you, so there is no cookie banner. You can delete them at any time by clearing this site's data in your browser.
+            </p>
+
+            <h2>Visiting the site</h2>
+
+            <p>
+                Cloudflare sits in front of this site to protect it and deliver it quickly. It processes your IP address and the details of each request.
+                <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>
+            </p>
+
+            <p>
+                Our own web servers keep standard access logs (IP address, time, page requested and browser) for security and troubleshooting. They are deleted after about five weeks; copies can stay in our server backups for a few days longer.
+            </p>
+
+            <p>
+                If you email us, we use your message and address only to deal with your request, and keep them for as long as we need them for that.
+            </p>
+
+            <h2>Analytics</h2>
+
+            <p>
+                We use Cloudflare Web Analytics to count page views and measure how fast pages load. It uses no cookies or other browser storage and does not follow you across other websites. It is not loaded for visitors in the European Union, the European Economic Area, the United Kingdom and Switzerland.
+            </p>
+
+            <h2>Our legal grounds (EU, EEA and UK)</h2>
+
+            <p>
+                We rely on our legitimate interests: to deliver the site, keep it secure, prevent abuse, fix faults, see overall how pages are used and answer you.
+            </p>
+
+            <h2>Where data is processed</h2>
+
+            <p>
+                Our servers are in the United States, and Cloudflare may process data in other countries. If you live in the EU, the EEA, the UK or Switzerland, these countries may protect personal data less strictly than your own.
+            </p>
+
+            <h2>Your rights</h2>
+
+            <p>
+                Wherever you live, you can ask for a copy of your personal data, ask us to correct it, delete it, pause using it or send it to you in a common file format, and object to how we use it. We reply within one month, free of charge, and if we turn a request down we tell you why. Because there are no accounts, we may need details such as your IP address and the time to find log entries about you. Write to
+                <a href="mailto:support@@cobaltwright.com" translate="no">support@@cobaltwright.com</a>
+            </p>
+
+            <p>
+                You can also complain to the data protection authority where you live or work. In the UK it is the ICO. In the US you can contact your state attorney general.
+                <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">List of authorities in the EU and EEA</a>
+            </p>
+
+            <h2>Do Not Track and Global Privacy Control</h2>
+
+            <p>
+                We do not track you across other websites, do not let other companies do so through this site, and do not sell or share personal data. So the site works the same whether or not your browser sends these signals.
+            </p>
+
+            <h2>Children</h2>
+
+            <p>
+                The site never asks for a name, an email address or other personal details. If you believe a child has sent us personal data, for example by email, contact us and we will delete it.
+            </p>
+
+            <h2>Changes</h2>
+
+            <p>
+                When this page changes, we update the date at the top.
+            </p>
+        </article>
+    </div>
+</main>
+
+<partial name="_Footer" />
