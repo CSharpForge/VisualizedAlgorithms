@@ -438,9 +438,9 @@ function renderGrid() {
   refs.grid.innerHTML = Object.entries(TREE_DATA)
     .map(
       ([key, tree]) => `
-<div class="vs-algo-card" data-key="${key}" role="button" tabindex="0" aria-label="Visualize ${tree.name}">
+<div class="vs-algo-card" data-key="${key}">
     <div class="vs-algo-card-header">
-        <span class="vs-algo-name">${tree.name}</span>
+        <button type="button" class="vs-algo-name" aria-label="Visualize ${tree.name}">${tree.name}</button>
         <span class="vs-category-badge vs-badge-tree">${tree.category}</span>
     </div>
     <table class="vs-complexity-table" aria-label="Complexity of ${tree.name}">
@@ -457,13 +457,6 @@ function renderGrid() {
   refs.grid.addEventListener("click", (e) => {
     const card = e.target.closest(".vs-algo-card");
     if (card) openTree(card.dataset.key);
-  });
-  refs.grid.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const card = e.target.closest(".vs-algo-card");
-    if (!card) return;
-    e.preventDefault();
-    openTree(card.dataset.key);
   });
 }
 

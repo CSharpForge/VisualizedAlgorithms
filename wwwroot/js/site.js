@@ -272,10 +272,9 @@ function renderAlgoGrid() {
           ? "vs-badge-comparison"
           : "vs-badge-noncomparison";
       return `
-<div class="vs-algo-card" data-key="${key}" role="button" tabindex="0"
-     aria-label="Visualize ${algo.name}">
+<div class="vs-algo-card" data-key="${key}">
     <div class="vs-algo-card-header">
-        <span class="vs-algo-name">${algo.name}</span>
+        <button type="button" class="vs-algo-name" aria-label="Visualize ${algo.name}">${algo.name}</button>
         <span class="vs-category-badge ${badgeClass}">${algo.category}</span>
     </div>
     <table class="vs-complexity-table" aria-label="Complexity of ${algo.name}">
@@ -299,16 +298,6 @@ function renderAlgoGrid() {
   algoGrid.addEventListener("click", (e) => {
     const card = e.target.closest(".vs-algo-card");
     if (card) openVisualizer(card.dataset.key);
-  });
-
-  algoGrid.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      const card = e.target.closest(".vs-algo-card");
-      if (card) {
-        e.preventDefault();
-        openVisualizer(card.dataset.key);
-      }
-    }
   });
 }
 
