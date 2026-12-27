@@ -30,6 +30,8 @@ input {
   --vs-blue: #3a68e0;
   --vs-violet: #7a45e6;
   --vs-gradient: linear-gradient(135deg, #3a68e0 0%, #7a45e6 100%);
+  /* Behind white button text in both themes: the dark theme's brighter gradient is too light for it. */
+  --vs-gradient-fill: linear-gradient(135deg, #3a68e0 0%, #7a45e6 100%);
   --vs-gradient-sub: linear-gradient(
     135deg,
     rgba(58, 104, 224, 0.1) 0%,
@@ -410,7 +412,7 @@ body {
   padding: 0.65rem 0.75rem;
 }
 .vs-nav-cta {
-  background: var(--vs-gradient);
+  background: var(--vs-gradient-fill);
   color: #fff;
   text-decoration: none;
   font-size: 0.825rem;
@@ -574,7 +576,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--vs-gradient);
+  background: var(--vs-gradient-fill);
   color: #fff;
   text-decoration: none;
   font-size: 0.95rem;
@@ -1641,7 +1643,7 @@ body {
 }
 
 .vs-ctrl-btn-primary {
-  background: var(--vs-gradient);
+  background: var(--vs-gradient-fill);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 2px 16px rgba(91, 138, 247, 0.25);

@@ -225,7 +225,7 @@ test("every text on the privacy page and in the footer has an Arabic translation
 
 test("the privacy page keeps the statements US and EU law ask for", () => {
   const page = fs.readFileSync(path.join(__dirname, "..", "Views/Home/Privacy.cshtml"), "utf8").replace(/\s+/g, " ");
-  for (const part of ["run by Cobaltwright, based in the United States", "vs-lang", "Cloudflare Web Analytics", "legal grounds", "within one month", "data protection authority", "Global Privacy Control", "Children"]) {
+  for (const part of ["run by Cobaltwright, based in the United States", "vs-lang", "Cloudflare Web Analytics", "IONOS hosts our mailbox", "legal grounds", "within one month", "data protection authority", "Global Privacy Control", "Children"]) {
     assert.ok(page.includes(part), part);
   }
 });
