@@ -28,8 +28,8 @@ VSI18n.add("ar", {
     "سياسة خصوصية Cloudflare",
   "Our own web servers keep standard access logs (IP address, time, page requested and browser) for security and troubleshooting. They are deleted after about five weeks; copies can stay in our server backups for a few days longer.":
     "تحتفظ خوادمنا بسجلات وصول اعتيادية (عنوان IP، والوقت، والصفحة المطلوبة، والمتصفح) لأغراض الأمان وحلّ المشكلات. تُحذف بعد نحو خمسة أسابيع، وقد تبقى نسخ منها في النسخ الاحتياطية لخوادمنا بضعة أيام إضافية.",
-  "If you email us, we use your message and address only to deal with your request, and keep them for as long as we need them for that.":
-    "إذا راسلتنا بالبريد الإلكتروني، فإننا نستخدم رسالتك وعنوانك للتعامل مع طلبك فقط، ونحتفظ بهما ما دمنا نحتاجهما لذلك.",
+  "If you email us, we use your message and address only to deal with your request, and keep them for as long as we need them for that. IONOS hosts our mailbox, so it stores any email you send us.":
+    "إذا راسلتنا بالبريد الإلكتروني، فإننا نستخدم رسالتك وعنوانك للتعامل مع طلبك فقط، ونحتفظ بهما ما دمنا نحتاجهما لذلك. تستضيف IONOS صندوق بريدنا، ولذلك تُخزَّن لديها أي رسالة ترسلها إلينا.",
   "Analytics":
     "الإحصاءات",
   "We use Cloudflare Web Analytics to count page views and measure how fast pages load. It uses no cookies or other browser storage and does not follow you across other websites. It is not loaded for visitors in the European Union, the European Economic Area, the United Kingdom and Switzerland.":
@@ -40,8 +40,8 @@ VSI18n.add("ar", {
     "نعتمد على مصالحنا المشروعة: تقديم الموقع، والحفاظ على أمانه، ومنع إساءة الاستخدام، وإصلاح الأعطال، ومعرفة كيفية استخدام الصفحات إجمالًا، والردّ عليك.",
   "Where data is processed":
     "أين تُعالَج البيانات",
-  "Our servers are in the United States, and Cloudflare may process data in other countries. If you live in the EU, the EEA, the UK or Switzerland, these countries may protect personal data less strictly than your own.":
-    "تقع خوادمنا في الولايات المتحدة، وقد تعالج Cloudflare البيانات في بلدان أخرى. إذا كنت تعيش في الاتحاد الأوروبي أو المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، فقد تكون حماية البيانات الشخصية في هذه البلدان أقل صرامة مما هي عليه في بلدك.",
+  "Our servers are in the United States, and Cloudflare and IONOS may process data in other countries. If you live in the EU, the EEA, the UK or Switzerland, these countries may protect personal data less strictly than your own.":
+    "تقع خوادمنا في الولايات المتحدة، وقد تعالج Cloudflare وIONOS البيانات في بلدان أخرى. إذا كنت تعيش في الاتحاد الأوروبي أو المنطقة الاقتصادية الأوروبية أو المملكة المتحدة أو سويسرا، فقد تكون حماية البيانات الشخصية في هذه البلدان أقل صرامة مما هي عليه في بلدك.",
   "Your rights":
     "حقوقك",
   "Wherever you live, you can ask for a copy of your personal data, ask us to correct it, delete it, pause using it or send it to you in a common file format, and object to how we use it. We reply within one month, free of charge, and if we turn a request down we tell you why. Because there are no accounts, we may need details such as your IP address and the time to find log entries about you. Write to":
@@ -68,6 +68,6 @@ VSI18n.add("ar", {
     "ما يتذكره VisualizedAlgorithms ودوراته التفاعلية في متصفحك، وما تسجله خوادمنا، وحقوقك.",
   "LEGAL":
     "قانوني",
-  "Last updated: December 23, 2026":
-    "آخر تحديث: 23 ديسمبر 2026",
+  "Last updated: December 27, 2026":
+    "آخر تحديث: 27 ديسمبر 2026",
 });
