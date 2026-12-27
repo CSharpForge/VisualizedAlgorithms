@@ -38,6 +38,14 @@ VSI18n.add("ar", {
     "أسسنا القانونية (الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية والمملكة المتحدة)",
   "We rely on our legitimate interests: to deliver the site, keep it secure, prevent abuse, fix faults, see overall how pages are used and answer you.":
     "نعتمد على مصالحنا المشروعة: تقديم الموقع، والحفاظ على أمانه، ومنع إساءة الاستخدام، وإصلاح الأعطال، ومعرفة كيفية استخدام الصفحات إجمالًا، والردّ عليك.",
+  "We do not rely on your consent for anything on this page. If we ever ask for it, you can withdraw your consent at any time by emailing us. That does not affect what we did before.":
+    "لا نعتمد على موافقتك في أي شيء مذكور في هذه الصفحة. وإذا طلبناها يومًا، فيمكنك سحب موافقتك في أي وقت بمراسلتنا بالبريد الإلكتروني، ولا يؤثر ذلك فيما قمنا به قبل السحب.",
+  "We make no automated decisions about you that have legal or similarly significant effects.":
+    "لا نتخذ بشأنك أي قرارات آلية لها آثار قانونية أو آثار مماثلة في أهميتها.",
+  "How data is protected":
+    "كيف نحمي البيانات",
+  "This site and the courses are served over HTTPS only. There are no accounts or passwords to protect, your lesson progress stays in your browser, and only we have access to our servers and their logs.":
+    "يُقدَّم هذا الموقع والدورات عبر HTTPS فقط. لا توجد حسابات أو كلمات مرور تحتاج إلى حماية، ويبقى تقدمك في الدروس داخل متصفحك، ولا يمكن لأحد غيرنا الوصول إلى خوادمنا وسجلاتها.",
   "Where data is processed":
     "أين تُعالَج البيانات",
   "Our servers are in the United States, and Cloudflare and IONOS may process data in other countries. If you live in the EU, the EEA, the UK or Switzerland, these countries may protect personal data less strictly than your own.":
